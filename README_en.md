@@ -11,6 +11,7 @@ No LangChain / LlamaIndex dependency — every component is hand-written and ind
 
 ---
 
+[![CI](https://github.com/adi0754/RAGForge/actions/workflows/ci.yml/badge.svg)](https://github.com/adi0754/RAGForge/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB.svg)](https://python.org)
 [![FAISS](https://img.shields.io/badge/FAISS-Vector%20Search-blue)](https://github.com/facebookresearch/faiss)
