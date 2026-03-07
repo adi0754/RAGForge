@@ -1,0 +1,14 @@
+# 改进 chunking 策略
+chunking:
+  strategy: header_aware
+  chunk_size: 512
+  chunk_overlap: 64
+
+retrieval:
+  mode: dense
+  dense_top_k: 20
+  use_rerank: false
+
+refusal:
+  enabled: false
+

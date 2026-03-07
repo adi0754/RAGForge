@@ -1,0 +1,21 @@
+# Phase C：qe_self_query + refusal（无 rerank）
+chunking:
+  strategy: header_aware
+  chunk_size: 512
+  chunk_overlap: 64
+
+retrieval:
+  mode: hybrid
+  dense_top_k: 20
+  sparse_top_k: 20
+  rrf_k: 60
+  use_rerank: false
+
+query_enhance:
+  strategy: self_query
+  qe_rrf_k: 60
+
+refusal:
+  enabled: true
+  strategy: threshold
+  threshold: 0.3

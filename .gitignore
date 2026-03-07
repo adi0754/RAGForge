@@ -1,0 +1,59 @@
+# ============ Python ============
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+*.whl
+dist/
+build/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# ============ Project generated ============
+# 原始数据源（需手动 clone）
+raw/
+
+# 索引文件（由 build-index 生成）
+data/index/
+data/index_*/
+
+# 处理后的文档（由 ingest 生成）
+data/processed/
+
+# 评测结果原始数据（由 eval 生成，保留 .md 摘要）
+results/*.jsonl
+results/preview*
+results/ask/
+
+# ============ Reference / Learning ============
+# 参考实现与学习计划（仅本地使用）
+completed/
+weeks/
+
+# ============ Internal notes ============
+prompt.md
+task.md
+roadmap.md
+
+# ============ Environment ============
+.env
+.env.*
+!.env.example
+
+# ============ Backup ============
+*.bak
+
+# ============ OS ============
+.DS_Store
+Thumbs.db
+[Dd]esktop.ini
+*~
+nul
+
+# ============ Editor ============
+.vscode/
+.idea/
+*.swp
+*.swo

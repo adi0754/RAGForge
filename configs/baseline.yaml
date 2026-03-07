@@ -1,0 +1,14 @@
+# Baseline: 最简单的配置
+chunking:
+  strategy: fixed_size
+  chunk_size: 512
+  chunk_overlap: 64
+
+retrieval:
+  mode: dense
+  dense_top_k: 20
+  use_rerank: false
+
+refusal:
+  enabled: false
+

@@ -1,0 +1,17 @@
+# Query Enhancement: self_query（自查询）
+# Phase B 单因素消融：唯一变量为 query_enhance.strategy=self_query
+chunking:
+  strategy: header_aware
+  chunk_size: 512
+  chunk_overlap: 64
+
+retrieval:
+  mode: hybrid
+  dense_top_k: 20
+  sparse_top_k: 20
+  rrf_k: 60
+  use_rerank: false
+
+query_enhance:
+  strategy: self_query
+  qe_rrf_k: 60

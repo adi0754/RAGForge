@@ -1,0 +1,55 @@
+{"id": "q1", "question": "Tabs 组件的 editable-card 类型如何实现动态新增和删除标签页？", "relevant_doc_ids": ["tabs-zh-CN"], "type": "answerable", "category": "跨层级上下文"}
+{"id": "q2", "question": "Tree 组件的 checkable 模式下如何获取已勾选节点的 key 列表？", "relevant_doc_ids": ["tree-zh-CN"], "type": "answerable", "category": "跨层级上下文"}
+{"id": "q3", "question": "Form 组件的 useForm 如何配合 rules 实现动态校验？", "relevant_doc_ids": ["form-zh-CN"], "type": "answerable", "category": "跨层级上下文"}
+{"id": "q4", "question": "Table 组件的 customRow 如何绑定行点击事件？", "relevant_doc_ids": ["table-zh-CN"], "type": "answerable", "category": "跨层级上下文"}
+{"id": "q5", "question": "Upload 组件的 customRequest 如何自定义上传行为？", "relevant_doc_ids": ["upload-zh-CN"], "type": "answerable", "category": "跨层级上下文"}
+{"id": "q6", "question": "Cascader 组件的 loadData 如何实现异步加载选项？", "relevant_doc_ids": ["cascader-zh-CN"], "type": "answerable", "category": "跨层级上下文"}
+{"id": "q7", "question": "Menu 组件在 inline 模式下如何控制 SubMenu 的展开与收起？", "relevant_doc_ids": ["menu-zh-CN"], "type": "answerable", "category": "跨层级上下文"}
+{"id": "q8", "question": "Collapse 组件的 accordion 模式如何确保同时只展开一个面板？", "relevant_doc_ids": ["collapse-zh-CN"], "type": "answerable", "category": "跨层级上下文"}
+{"id": "q9", "question": "DatePicker 的 disabledDate 属性怎么用？", "relevant_doc_ids": ["date-picker-zh-CN"], "type": "answerable", "category": "精确关键词"}
+{"id": "q10", "question": "Select 的 filterOption 回调函数签名是什么？", "relevant_doc_ids": ["select-zh-CN"], "type": "answerable", "category": "精确关键词"}
+{"id": "q11", "question": "Table 的 rowSelection.onChange 回调参数有哪些？", "relevant_doc_ids": ["table-zh-CN"], "type": "answerable", "category": "精确关键词"}
+{"id": "q12", "question": "Input 的 allowClear 属性如何清除输入内容？", "relevant_doc_ids": ["input-zh-CN"], "type": "answerable", "category": "精确关键词"}
+{"id": "q13", "question": "Pagination 的 showSizeChanger 如何切换每页条数？", "relevant_doc_ids": ["pagination-zh-CN"], "type": "answerable", "category": "精确关键词"}
+{"id": "q14", "question": "TreeSelect 的 treeCheckable 属性如何开启复选框模式？", "relevant_doc_ids": ["tree-select-zh-CN"], "type": "answerable", "category": "精确关键词"}
+{"id": "q15", "question": "AutoComplete 的 backfill 属性有什么作用？", "relevant_doc_ids": ["auto-complete-zh-CN"], "type": "answerable", "category": "精确关键词"}
+{"id": "q16", "question": "InputNumber 的 stringMode 属性在什么场景下使用？", "relevant_doc_ids": ["input-number-zh-CN"], "type": "answerable", "category": "精确关键词"}
+{"id": "q17", "question": "Form.Item 的 validateTrigger 如何设置为 blur 时触发校验？", "relevant_doc_ids": ["form-zh-CN"], "type": "answerable", "category": "上下文+关键词"}
+{"id": "q18", "question": "Table 的 columns 中 sorter 和 sortDirections 如何配合实现自定义排序？", "relevant_doc_ids": ["table-zh-CN"], "type": "answerable", "category": "上下文+关键词"}
+{"id": "q19", "question": "Modal 的 destroyOnClose 属性关闭弹窗后如何销毁子组件？", "relevant_doc_ids": ["modal-zh-CN"], "type": "answerable", "category": "上下文+关键词"}
+{"id": "q20", "question": "Drawer 的 getContainer 如何指定挂载到自定义 DOM 节点？", "relevant_doc_ids": ["drawer-zh-CN"], "type": "answerable", "category": "上下文+关键词"}
+{"id": "q21", "question": "Transfer 的 targetKeys 和 onChange 如何实现受控穿梭？", "relevant_doc_ids": ["transfer-zh-CN"], "type": "answerable", "category": "上下文+关键词"}
+{"id": "q22", "question": "Mentions 的 prefix 属性如何自定义触发字符（如 # 号）？", "relevant_doc_ids": ["mentions-zh-CN"], "type": "answerable", "category": "上下文+关键词"}
+{"id": "q23", "question": "Steps 组件的 progressDot 如何自定义步骤条的点状样式？", "relevant_doc_ids": ["steps-zh-CN"], "type": "answerable", "category": "上下文+关键词"}
+{"id": "q24", "question": "Button 组件有哪些类型？", "relevant_doc_ids": ["button-zh-CN"], "type": "answerable", "category": "简单直接"}
+{"id": "q25", "question": "如何安装 Ant Design Vue？", "relevant_doc_ids": ["getting-started-zh-CN"], "type": "answerable", "category": "简单直接"}
+{"id": "q26", "question": "如何定制 Ant Design Vue 的主题色？", "relevant_doc_ids": ["customize-theme-zh-CN"], "type": "answerable", "category": "简单直接"}
+{"id": "q27", "question": "如何设置 Ant Design Vue 的国际化语言？", "relevant_doc_ids": ["i18n-zh-CN"], "type": "answerable", "category": "简单直接"}
+{"id": "q28", "question": "Checkbox 组件如何使用？", "relevant_doc_ids": ["checkbox-zh-CN"], "type": "answerable", "category": "简单直接"}
+{"id": "q29", "question": "Radio 单选框如何使用？", "relevant_doc_ids": ["radio-zh-CN"], "type": "answerable", "category": "简单直接"}
+{"id": "q30", "question": "Switch 开关组件怎么用？", "relevant_doc_ids": ["switch-zh-CN"], "type": "answerable", "category": "简单直接"}
+{"id": "q31", "question": "如何在 Form 中使用 DatePicker 并设置日期校验规则？", "relevant_doc_ids": ["form-zh-CN", "date-picker-zh-CN"], "type": "answerable", "category": "多文档关联"}
+{"id": "q32", "question": "Table 如何结合 Pagination 实现分页功能？", "relevant_doc_ids": ["table-zh-CN", "pagination-zh-CN"], "type": "answerable", "category": "多文档关联"}
+{"id": "q33", "question": "如何在 Modal 中嵌入 Form 并在提交时校验？", "relevant_doc_ids": ["modal-zh-CN", "form-zh-CN"], "type": "answerable", "category": "多文档关联"}
+{"id": "q34", "question": "Layout 和 Menu 如何配合实现侧边栏导航？", "relevant_doc_ids": ["layout-zh-CN", "menu-zh-CN"], "type": "answerable", "category": "多文档关联"}
+{"id": "q35", "question": "ConfigProvider 如何全局配置 Empty 组件的空状态描述？", "relevant_doc_ids": ["config-provider-zh-CN", "empty-zh-CN"], "type": "answerable", "category": "多文档关联"}
+{"id": "q36", "question": "Segmented 分段控制器组件如何使用？", "relevant_doc_ids": ["segmented-zh-CN"], "type": "answerable", "category": "长尾组件"}
+{"id": "q37", "question": "QRCode 二维码组件如何设置纠错等级？", "relevant_doc_ids": ["qrcode-zh-CN"], "type": "answerable", "category": "长尾组件"}
+{"id": "q38", "question": "Tour 漫游式引导组件如何定义步骤？", "relevant_doc_ids": ["tour-zh-CN"], "type": "answerable", "category": "长尾组件"}
+{"id": "q39", "question": "FloatButton 悬浮按钮如何设置回到顶部功能？", "relevant_doc_ids": ["float-button-zh-CN"], "type": "answerable", "category": "长尾组件"}
+{"id": "q40", "question": "App 组件的作用是什么？如何使用 App.useApp 获取 message 实例？", "relevant_doc_ids": ["app-zh-CN"], "type": "answerable", "category": "长尾组件"}
+{"id": "q41", "question": "React 版本的 Ant Design 怎么安装？", "relevant_doc_ids": [], "type": "unanswerable", "category": "边界情况"}
+{"id": "q42", "question": "Ant Design Vue 支持 Angular 吗？", "relevant_doc_ids": [], "type": "unanswerable", "category": "边界情况"}
+{"id": "q43", "question": "Button 组件有没有 dangerouslySetInnerHTML 属性？", "relevant_doc_ids": [], "type": "unanswerable", "category": "边界情况"}
+{"id": "q44", "question": "Table 是否支持 WebGL 渲染来优化大数据性能？", "relevant_doc_ids": [], "type": "unanswerable", "category": "边界情况"}
+{"id": "q45", "question": "如何在 Ant Design Vue 中使用 Next.js？", "relevant_doc_ids": [], "type": "unanswerable", "category": "边界情况"}
+{"id": "q46", "question": "能否把 Ant Design Vue 组件编译成 Flutter Widget？", "relevant_doc_ids": [], "type": "unanswerable", "category": "边界情况"}
+{"id": "q47", "question": "Dropdown 菜单是否支持渲染到 Shadow DOM？", "relevant_doc_ids": [], "type": "unanswerable", "category": "边界情况"}
+{"id": "q48", "question": "Form 有没有内置的 GraphQL schema 自动生成能力？", "relevant_doc_ids": [], "type": "unanswerable", "category": "边界情况"}
+{"id": "q49", "question": "是否可以直接用 Ant Design Vue 生成微信小程序组件？", "relevant_doc_ids": [], "type": "unanswerable", "category": "边界情况"}
+{"id": "q50", "question": "Button 的 onClickCapture 事件怎么用？", "relevant_doc_ids": [], "type": "unanswerable", "category": "边界情况"}
+{"id": "q51", "question": "Ant Design Vue 有官方的 Ant Design Mobile 版本吗？", "relevant_doc_ids": [], "type": "unanswerable", "category": "边界情况"}
+{"id": "q52", "question": "如何在 Ant Design Vue 中集成 Redux Toolkit 做状态管理？", "relevant_doc_ids": [], "type": "unanswerable", "category": "边界情况"}
+{"id": "q53", "question": "Ant Design Vue 是否支持服务端直接渲染成 PDF？", "relevant_doc_ids": [], "type": "unanswerable", "category": "边界情况"}
+{"id": "q54", "question": "能否在 Ant Design Vue 组件上使用 className 属性而不是 class？", "relevant_doc_ids": [], "type": "unanswerable", "category": "边界情况"}
+{"id": "q55", "question": "Ant Design Vue 是否支持 Svelte 或 SolidJS？", "relevant_doc_ids": [], "type": "unanswerable", "category": "边界情况"}

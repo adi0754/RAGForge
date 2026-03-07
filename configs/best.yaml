@@ -1,0 +1,18 @@
+# 最佳配置 (margin 策略)
+chunking:
+  strategy: header_aware
+  chunk_size: 512
+  chunk_overlap: 64
+
+retrieval:
+  mode: hybrid
+  dense_top_k: 20
+  sparse_top_k: 20
+  rrf_k: 60
+  use_rerank: true
+
+refusal:
+  enabled: true
+  strategy: margin
+  margin: 0.1
+

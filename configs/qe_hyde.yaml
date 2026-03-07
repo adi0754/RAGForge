@@ -1,0 +1,14 @@
+# Query Enhancement: HyDE（独立轨道，对比 dense-only 基线）
+chunking:
+  strategy: header_aware
+  chunk_size: 512
+  chunk_overlap: 64
+
+retrieval:
+  mode: dense
+  dense_top_k: 20
+  use_rerank: false
+
+query_enhance:
+  strategy: hyde
+  qe_rrf_k: 60

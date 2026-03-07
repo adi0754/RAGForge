@@ -1,0 +1,17 @@
+# Phase C：qe_self_query + gated_rerank（无 refusal）
+chunking:
+  strategy: header_aware
+  chunk_size: 512
+  chunk_overlap: 64
+
+retrieval:
+  mode: hybrid
+  dense_top_k: 20
+  sparse_top_k: 20
+  rrf_k: 60
+  use_rerank: true
+  gated_rerank: true
+
+query_enhance:
+  strategy: self_query
+  qe_rrf_k: 60

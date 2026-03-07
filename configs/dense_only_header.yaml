@@ -1,0 +1,13 @@
+# Dense-only 基线（HyDE 对照组）
+chunking:
+  strategy: header_aware
+  chunk_size: 512
+  chunk_overlap: 64
+
+retrieval:
+  mode: dense
+  dense_top_k: 20
+  use_rerank: false
+
+query_enhance:
+  strategy: none

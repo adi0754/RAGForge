@@ -1,0 +1,23 @@
+# Auto detect text files and normalize line endings
+* text=auto
+
+# Python files
+*.py text eol=lf
+
+# Shell scripts (Unix only)
+*.sh text eol=lf
+
+# Batch files (Windows only)
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Config files
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+
+# Makefiles
+Makefile text eol=lf
+*.mk text eol=lf
