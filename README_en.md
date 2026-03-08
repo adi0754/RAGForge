@@ -49,14 +49,14 @@ No LangChain / LlamaIndex dependency — every component is hand-written and ind
 
 ## Key Features
 
-| Feature | Description |
-|---------|-------------|
-| **12 Ablation Experiments** | From baseline to Query Enhancement, each with independent YAML config and evaluation results |
-| **Three Types of Metrics** | Retrieval (Recall@k / MRR) · Answer quality (Faithfulness / Relevance, LLM-as-judge, `--quality`) · End-to-end (Acceptance / Refusal / Latency) |
-| **Query Enhancement** | Three strategies: multi-query expansion, component name extraction (self_query), hypothetical generation (HyDE) |
-| **Hybrid Retrieval** | Dense (FAISS) + Sparse (BM25) + RRF fusion, achieving Recall@5 of 1.0 |
-| **Config-Driven** | Switch experiment configs with YAML, `inv eval-retrieval --config configs/xxx.yaml` to reproduce |
-| **Failure Analysis** | 8+ detailed cases: Symptom → Cause → Fix → Verification |
+| Feature                     | Description                                                                                                                                     |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| **12 Ablation Experiments** | From baseline to Query Enhancement, each with independent YAML config and evaluation results                                                    |
+| **Three Types of Metrics**  | Retrieval (Recall@k / MRR) · Answer quality (Faithfulness / Relevance, LLM-as-judge, `--quality`) · End-to-end (Acceptance / Refusal / Latency) |
+| **Query Enhancement**       | Three strategies: multi-query expansion, component name extraction (self_query), hypothetical generation (HyDE)                                 |
+| **Hybrid Retrieval**        | Dense (FAISS) + Sparse (BM25) + RRF fusion, achieving Recall@5 of 1.0                                                                           |
+| **Config-Driven**           | Switch experiment configs with YAML, `inv eval-retrieval --config configs/xxx.yaml` to reproduce                                                |
+| **Failure Analysis**        | 8+ detailed cases: Symptom → Cause → Fix → Verification                                                                                         |
 
 ## System Architecture
 
@@ -101,29 +101,29 @@ Using [Ant Design Vue](https://github.com/vueComponent/ant-design-vue) Chinese d
 
 ### Retrieval Metrics (Basic Ablation)
 
-| Config | Chunking | Retrieval | Rerank | Recall@5 | MRR |
-|--------|----------|-----------|--------|----------|-----|
-| baseline | fixed | dense | - | 0.9875 | 0.9125 |
-| chunk_header | header | dense | - | 0.9375 | 0.8403 |
-| hybrid_rrf | header | hybrid | - | **1.0000** | 0.9313 |
-| rerank | header | hybrid | Jina | 0.9625 | 0.7827 |
+| Config       | Chunking | Retrieval | Rerank | Recall@5   | MRR    |
+| ------------ | -------- | --------- | ------ | ---------- | ------ |
+| baseline     | fixed    | dense     | -      | 0.9875     | 0.9125 |
+| chunk_header | header   | dense     | -      | 0.9375     | 0.8403 |
+| hybrid_rrf   | header   | hybrid    | -      | **1.0000** | 0.9313 |
+| rerank       | header   | hybrid    | Jina   | 0.9625     | 0.7827 |
 
 ### Retrieval Metrics (Query Enhancement)
 
-| Config | QE Strategy | Recall@1 | MRR | Avg Latency |
-|--------|-------------|----------|-----|-------------|
-| hybrid_rrf | none | 0.8125 | 0.9313 | 612 ms |
-| qe_expansion | expansion | 0.9125 | 0.9875 | 7705 ms |
+| Config            | QE Strategy    | Recall@1   | MRR        | Avg Latency |
+| ----------------- | -------------- | ---------- | ---------- | ----------- |
+| hybrid_rrf        | none           | 0.8125     | 0.9313     | 612 ms      |
+| qe_expansion      | expansion      | 0.9125     | 0.9875     | 7705 ms     |
 | **qe_self_query** | **self_query** | **0.9125** | **0.9875** | **1159 ms** |
-| qe_hyde | hyde | 0.8375 | 0.9500 | 38572 ms |
+| qe_hyde           | hyde           | 0.8375     | 0.9500     | 38572 ms    |
 
 ### End-to-End Metrics (Refusal Strategy)
 
-| Config | Refusal | Acceptance Rate | False Answer | Avg Latency |
-|--------|---------|-----------------|--------------|-------------|
-| baseline | - | 72.73% | 100.00% | 18071 ms |
-| refusal | threshold | 67.27% | 60.00% | 11259 ms |
-| best | margin | 63.64% | **40.00%** | 9471 ms |
+| Config   | Refusal   | Acceptance Rate | False Answer | Avg Latency |
+| -------- | --------- | --------------- | ------------ | ----------- |
+| baseline | -         | 72.73%          | 100.00%      | 18071 ms    |
+| refusal  | threshold | 67.27%          | 60.00%       | 11259 ms    |
+| best     | margin    | 63.64%          | **40.00%**   | 9471 ms     |
 
 > **Metric Note:** Acceptance Rate does not assess answer content quality — it only reflects the combined pass rate of "answerable questions not refused + unanswerable questions correctly refused." For answer quality assessment, use the `--quality` flag to enable LLM-as-judge scoring.
 > False Answer = percentage of unanswerable questions that were not refused.
@@ -239,40 +239,40 @@ RAGForge/
 
 ### Basic Ablation (6 configs)
 
-| Config File | Chunking | Retrieval | Rerank | Refusal |
-|-------------|----------|-----------|--------|---------|
-| baseline.yaml | fixed_size | dense | - | - |
-| chunk_header.yaml | header_aware | dense | - | - |
-| hybrid_rrf.yaml | header_aware | hybrid (RRF) | - | - |
-| rerank.yaml | header_aware | hybrid (RRF) | Jina | - |
-| refusal.yaml | header_aware | hybrid (RRF) | Jina | threshold |
-| best.yaml | header_aware | hybrid (RRF) | Jina | margin |
+| Config File       | Chunking     | Retrieval    | Rerank | Refusal   |
+| ----------------- | ------------ | ------------ | ------ | --------- |
+| baseline.yaml     | fixed_size   | dense        | -      | -         |
+| chunk_header.yaml | header_aware | dense        | -      | -         |
+| hybrid_rrf.yaml   | header_aware | hybrid (RRF) | -      | -         |
+| rerank.yaml       | header_aware | hybrid (RRF) | Jina   | -         |
+| refusal.yaml      | header_aware | hybrid (RRF) | Jina   | threshold |
+| best.yaml         | header_aware | hybrid (RRF) | Jina   | margin    |
 
 ### Query Enhancement (6 configs)
 
-| Config File | QE Strategy | Retrieval | Rerank | Refusal |
-|-------------|-------------|-----------|--------|---------|
-| dense_only_header.yaml | none | dense | - | - |
-| qe_expansion.yaml | expansion | hybrid (RRF) | - | - |
-| qe_self_query.yaml | self_query | hybrid (RRF) | - | - |
-| qe_hyde.yaml | hyde | dense | - | - |
-| qe_self_query_refusal.yaml | self_query | hybrid (RRF) | - | margin |
-| qe_self_query_gated_rerank.yaml | self_query | hybrid (RRF) | Jina (gated) | - |
+| Config File                     | QE Strategy | Retrieval    | Rerank       | Refusal |
+| ------------------------------- | ----------- | ------------ | ------------ | ------- |
+| dense_only_header.yaml          | none        | dense        | -            | -       |
+| qe_expansion.yaml               | expansion   | hybrid (RRF) | -            | -       |
+| qe_self_query.yaml              | self_query  | hybrid (RRF) | -            | -       |
+| qe_hyde.yaml                    | hyde        | dense        | -            | -       |
+| qe_self_query_refusal.yaml      | self_query  | hybrid (RRF) | -            | margin  |
+| qe_self_query_gated_rerank.yaml | self_query  | hybrid (RRF) | Jina (gated) | -       |
 
 > Recommended config: `qe_self_query.yaml` (Recall@1 = 0.9125, MRR = 0.9875)
 
 ## Tech Stack
 
-| Component | Technology | Description |
-|-----------|------------|-------------|
-| Dense Retrieval | FAISS | Dense vector indexing |
-| Sparse Retrieval | rank-bm25 + jieba | BM25 keyword retrieval (Chinese tokenization) |
-| LLM | OpenAI Compatible | Supports OpenAI / DeepSeek / Qwen, etc. |
-| Embedding | text-embedding-3-small | OpenAI-compatible embedding API |
-| Reranker | Jina Reranker | Cross-lingual reranking (optional) |
-| CLI | Typer + Rich | Terminal interaction and formatted output |
-| Task Runner | invoke | Cross-platform command orchestration |
-| Config | pydantic-settings + YAML | Type-safe configuration management |
+| Component        | Technology               | Description                                   |
+| ---------------- | ------------------------ | --------------------------------------------- |
+| Dense Retrieval  | FAISS                    | Dense vector indexing                         |
+| Sparse Retrieval | rank-bm25 + jieba        | BM25 keyword retrieval (Chinese tokenization) |
+| LLM              | OpenAI Compatible        | Supports OpenAI / DeepSeek / Qwen, etc.       |
+| Embedding        | text-embedding-3-small   | OpenAI-compatible embedding API               |
+| Reranker         | Jina Reranker            | Cross-lingual reranking (optional)            |
+| CLI              | Typer + Rich             | Terminal interaction and formatted output     |
+| Task Runner      | invoke                   | Cross-platform command orchestration          |
+| Config           | pydantic-settings + YAML | Type-safe configuration management            |
 
 ## Requirements
 

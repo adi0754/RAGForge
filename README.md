@@ -27,16 +27,12 @@
 > 缺少系统化的评测、消融实验和失败归因。RAGForge 提供一个完整的调优实验模板：
 > 从数据处理到评测闭环，每个环节独立可控，每次调优都有数据支撑、可量化、可复现。
 
-```text
-       大多数 RAG 项目                      RAGForge
-┌──────────────────────────┐      ┌──────────────────────────┐
-│ 跑通 demo，能回答就行      │      │ 跑通 + 评测 + 消融 + 归因   │
-│ 凭感觉调参，没有离线评测   │      │ 离线评测集 + 可量化指标     │
-│                           │      │                           │
-│ 输出：一个能问答的 bot      │      │ 输出：实验矩阵 + 失败分析   │
-│ 问题：不知道哪里该优化      │      │ 价值：知道每步的收益和代价   │
-└──────────────────────────┘      └──────────────────────────┘
-```
+| 大多数 RAG 项目 | RAGForge     |
+| --------------- | ------------ |
+| 跑通 demo       | 跑通 + 评测  |
+| 凭感觉调参      | 有离线评测   |
+| 输出 bot        | 输出实验矩阵 |
+| 不知道优化哪里  | 知道每步收益 |
 
 ## 技术决策
 
@@ -46,50 +42,50 @@
 
 ## 核心特性
 
-| 特性 | 描述 |
-|------|------|
-| **12 组消融实验** | 从 baseline 到 Query Enhancement，每组有独立 YAML 配置和评测结果 |
-| **三类评测指标** | 检索（Recall@k / MRR）· 答案质量（Faithfulness / Relevance，LLM-as-judge，`--quality`）· 端到端（Acceptance / Refusal / Latency） |
-| **Query Enhancement** | 三种策略：多查询扩展（expansion）、组件名提取（self_query）、假设式生成（HyDE） |
-| **混合检索** | Dense（FAISS）+ Sparse（BM25）+ RRF 融合，Recall@5 达到 1.0 |
-| **配置驱动** | YAML 一键切换实验配置，`inv eval-retrieval --config configs/xxx.yaml` 即可复现 |
-| **失败归因** | 8+ 详细案例：症状 → 原因 → 修复 → 验证 |
+| 特性                  | 描述                                                                                                                              |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| **12 组消融实验**     | 从 baseline 到 Query Enhancement，每组有独立 YAML 配置和评测结果                                                                  |
+| **三类评测指标**      | 检索（Recall@k / MRR）· 答案质量（Faithfulness / Relevance，LLM-as-judge，`--quality`）· 端到端（Acceptance / Refusal / Latency） |
+| **Query Enhancement** | 三种策略：多查询扩展（expansion）、组件名提取（self_query）、假设式生成（HyDE）                                                   |
+| **混合检索**          | Dense（FAISS）+ Sparse（BM25）+ RRF 融合，Recall@5 达到 1.0                                                                       |
+| **配置驱动**          | YAML 一键切换实验配置，`inv eval-retrieval --config configs/xxx.yaml` 即可复现                                                    |
+| **失败归因**          | 8+ 详细案例：症状 → 原因 → 修复 → 验证                                                                                            |
 
 ## 系统架构
 
 ```text
-                      Query
+                    用户问题
                         │
                         ▼
               ┌──────────────────┐
-              │  Query Enhance   │  ← expansion / self_query / hyde
+              │     查询增强      │  ← 多查询扩展 / 自查询 / HyDE
               └────────┬─────────┘
                        │
           ┌────────────┴────────────┐
           ▼                         ▼
     ┌──────────┐              ┌──────────┐
-    │  Dense   │              │  Sparse  │
+    │ 稠密检索 │               │ 稀疏检索 │
     │ (FAISS)  │              │  (BM25)  │
     └────┬─────┘              └────┬─────┘
          └───────────┬─────────────┘
                      ▼
               ┌──────────┐
-              │ RRF Merge │
+              │ RRF 融合 │
               └────┬─────┘
                    ▼
             ┌──────────┐
-            │  Rerank   │  ← Jina Reranker（可选）
+            │   重排   │  ← Jina Reranker（可选）
             └────┬─────┘
                  ▼
            ┌──────────┐
-           │  Refusal  │  ← threshold / margin
+           │   拒答   │  ← 阈值 / 边际差
            └────┬─────┘
                 ▼
           ┌──────────┐
-          │  LLM Gen  │  ← citation + formatting
+          │ LLM 生成 │  ← 引用 / 格式化
           └────┬─────┘
                ▼
-         Answer + Citations
+             回答 + 引用
 ```
 
 ## 实验结果
@@ -98,29 +94,29 @@
 
 ### 检索指标（基础消融）
 
-| Config | Chunking | Retrieval | Rerank | Recall@5 | MRR |
-|--------|----------|-----------|--------|----------|-----|
-| baseline | fixed | dense | - | 0.9875 | 0.9125 |
-| chunk_header | header | dense | - | 0.9375 | 0.8403 |
-| hybrid_rrf | header | hybrid | - | **1.0000** | 0.9313 |
-| rerank | header | hybrid | Jina | 0.9625 | 0.7827 |
+| Config       | Chunking | Retrieval | Rerank | Recall@5   | MRR    |
+| ------------ | -------- | --------- | ------ | ---------- | ------ |
+| baseline     | fixed    | dense     | -      | 0.9875     | 0.9125 |
+| chunk_header | header   | dense     | -      | 0.9375     | 0.8403 |
+| hybrid_rrf   | header   | hybrid    | -      | **1.0000** | 0.9313 |
+| rerank       | header   | hybrid    | Jina   | 0.9625     | 0.7827 |
 
 ### 检索指标（Query Enhancement）
 
-| Config | QE Strategy | Recall@1 | MRR | Avg Latency |
-|--------|-------------|----------|-----|-------------|
-| hybrid_rrf | none | 0.8125 | 0.9313 | 612 ms |
-| qe_expansion | expansion | 0.9125 | 0.9875 | 7705 ms |
+| Config            | QE Strategy    | Recall@1   | MRR        | Avg Latency |
+| ----------------- | -------------- | ---------- | ---------- | ----------- |
+| hybrid_rrf        | none           | 0.8125     | 0.9313     | 612 ms      |
+| qe_expansion      | expansion      | 0.9125     | 0.9875     | 7705 ms     |
 | **qe_self_query** | **self_query** | **0.9125** | **0.9875** | **1159 ms** |
-| qe_hyde | hyde | 0.8375 | 0.9500 | 38572 ms |
+| qe_hyde           | hyde           | 0.8375     | 0.9500     | 38572 ms    |
 
 ### 端到端指标（拒答策略）
 
-| Config | Refusal | Acceptance Rate | False Answer | Avg Latency |
-|--------|---------|-----------------|--------------|-------------|
-| baseline | - | 72.73% | 100.00% | 18071 ms |
-| refusal | threshold | 67.27% | 60.00% | 11259 ms |
-| best | margin | 63.64% | **40.00%** | 9471 ms |
+| Config   | Refusal   | Acceptance Rate | False Answer | Avg Latency |
+| -------- | --------- | --------------- | ------------ | ----------- |
+| baseline | -         | 72.73%          | 100.00%      | 18071 ms    |
+| refusal  | threshold | 67.27%          | 60.00%       | 11259 ms    |
+| best     | margin    | 63.64%          | **40.00%**   | 9471 ms     |
 
 > **口径说明：** Acceptance Rate 不评估答案内容质量，仅反映“可回答题未拒答 + 不可回答题正确拒答”的综合通过率。如需答案质量评估，请使用 `--quality` 参数启用 LLM-as-judge 评分。
 > False Answer = 不可回答问题中未拒答的比例。
@@ -236,40 +232,40 @@ RAGForge/
 
 ### 基础消融（6 组）
 
-| 配置文件 | 分块 | 检索 | Rerank | 拒答 |
-|----------|------|------|--------|------|
-| baseline.yaml | fixed_size | dense | - | - |
-| chunk_header.yaml | header_aware | dense | - | - |
-| hybrid_rrf.yaml | header_aware | hybrid (RRF) | - | - |
-| rerank.yaml | header_aware | hybrid (RRF) | Jina | - |
-| refusal.yaml | header_aware | hybrid (RRF) | Jina | threshold |
-| best.yaml | header_aware | hybrid (RRF) | Jina | margin |
+| 配置文件          | 分块         | 检索         | Rerank | 拒答      |
+| ----------------- | ------------ | ------------ | ------ | --------- |
+| baseline.yaml     | fixed_size   | dense        | -      | -         |
+| chunk_header.yaml | header_aware | dense        | -      | -         |
+| hybrid_rrf.yaml   | header_aware | hybrid (RRF) | -      | -         |
+| rerank.yaml       | header_aware | hybrid (RRF) | Jina   | -         |
+| refusal.yaml      | header_aware | hybrid (RRF) | Jina   | threshold |
+| best.yaml         | header_aware | hybrid (RRF) | Jina   | margin    |
 
 ### Query Enhancement（6 组）
 
-| 配置文件 | QE 策略 | 检索 | Rerank | 拒答 |
-|----------|---------|------|--------|------|
-| dense_only_header.yaml | none | dense | - | - |
-| qe_expansion.yaml | expansion | hybrid (RRF) | - | - |
-| qe_self_query.yaml | self_query | hybrid (RRF) | - | - |
-| qe_hyde.yaml | hyde | dense | - | - |
-| qe_self_query_refusal.yaml | self_query | hybrid (RRF) | - | margin |
-| qe_self_query_gated_rerank.yaml | self_query | hybrid (RRF) | Jina (门控) | - |
+| 配置文件                        | QE 策略    | 检索         | Rerank      | 拒答   |
+| ------------------------------- | ---------- | ------------ | ----------- | ------ |
+| dense_only_header.yaml          | none       | dense        | -           | -      |
+| qe_expansion.yaml               | expansion  | hybrid (RRF) | -           | -      |
+| qe_self_query.yaml              | self_query | hybrid (RRF) | -           | -      |
+| qe_hyde.yaml                    | hyde       | dense        | -           | -      |
+| qe_self_query_refusal.yaml      | self_query | hybrid (RRF) | -           | margin |
+| qe_self_query_gated_rerank.yaml | self_query | hybrid (RRF) | Jina (门控) | -      |
 
 > 当前推荐配置：`qe_self_query.yaml`（Recall@1 = 0.9125，MRR = 0.9875）
 
 ## 技术栈
 
-| 组件 | 技术 | 说明 |
-|------|------|------|
-| 向量检索 | FAISS | 稠密向量索引 |
-| 稀疏检索 | rank-bm25 + jieba | BM25 关键词检索（中文分词） |
-| LLM | OpenAI Compatible | 支持 OpenAI / DeepSeek / Qwen 等 |
-| Embedding | text-embedding-3-small | OpenAI 兼容向量化接口 |
-| Reranker | Jina Reranker | 跨语言重排序（可选） |
-| CLI | Typer + Rich | 终端交互与格式化输出 |
-| 任务管理 | invoke | 跨平台命令编排 |
-| 配置 | pydantic-settings + YAML | 类型安全的配置管理 |
+| 组件      | 技术                     | 说明                             |
+| --------- | ------------------------ | -------------------------------- |
+| 向量检索  | FAISS                    | 稠密向量索引                     |
+| 稀疏检索  | rank-bm25 + jieba        | BM25 关键词检索（中文分词）      |
+| LLM       | OpenAI Compatible        | 支持 OpenAI / DeepSeek / Qwen 等 |
+| Embedding | text-embedding-3-small   | OpenAI 兼容向量化接口            |
+| Reranker  | Jina Reranker            | 跨语言重排序（可选）             |
+| CLI       | Typer + Rich             | 终端交互与格式化输出             |
+| 任务管理  | invoke                   | 跨平台命令编排                   |
+| 配置      | pydantic-settings + YAML | 类型安全的配置管理               |
 
 ## 环境要求
 
